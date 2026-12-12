@@ -3,7 +3,7 @@ using UnityEngine;
 public class TriggerZoneController : MonoBehaviour
 {
     [Header("Контроллер поворотов")]
-    [SerializeField] private officecontroller controller;
+    [SerializeField] private OfficeController controller;
 
     [Header("Триггеры")]
     [SerializeField] private GameObject computerTrigger;
@@ -31,7 +31,7 @@ public class TriggerZoneController : MonoBehaviour
         RefreshTriggers();
     }
 
-    private void HandleDirectionChanged(officecontroller.Direction _)
+    private void HandleDirectionChanged(OfficeController.Direction _)
     {
         RefreshTriggers();
     }
@@ -48,23 +48,23 @@ public class TriggerZoneController : MonoBehaviour
 
     protected virtual void UpdateComputerTrigger()
     {
-        bool shouldBeActive = CanInteractInDirection(officecontroller.Direction.Front_Computer);
+        bool shouldBeActive = CanInteractInDirection(OfficeController.Direction.Front_Computer);
         SetTriggerState(computerTrigger, shouldBeActive);
     }
 
     protected virtual void UpdateDoorTrigger()
     {
-        bool shouldBeActive = CanInteractInDirection(officecontroller.Direction.Left_Door);
+        bool shouldBeActive = CanInteractInDirection(OfficeController.Direction.Left_Door);
         SetTriggerState(doorTrigger, shouldBeActive);
     }
 
     protected virtual void UpdateCamerasButton()
     {
-        bool shouldBeActive = CanInteractInDirection(officecontroller.Direction.Right_Vent);
+        bool shouldBeActive = CanInteractInDirection(OfficeController.Direction.Right_Vent);
         SetTriggerState(camerasButton, shouldBeActive);
     }
 
-    protected bool CanInteractInDirection(officecontroller.Direction requiredDirection)
+    protected bool CanInteractInDirection(OfficeController.Direction requiredDirection)
     {
         return controller != null
                && !controller.IsTurning

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-public class officecontroller : MonoBehaviour
+public class OfficeController : MonoBehaviour
 {
     public enum Direction
     {
