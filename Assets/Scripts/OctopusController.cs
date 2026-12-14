@@ -1,11 +1,16 @@
+using System;
 using System.Collections;
+using System.Text;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class OctopusController : MonoBehaviour
 {
     private enum RouteState
     {
-        Cam1_Showroom,
+        Cam1_Start,
+        Cam1_Active,
         Cam2,
         Cam3_HallStart,
         Cam3_HallEnd,
@@ -29,41 +34,118 @@ public class OctopusController : MonoBehaviour
     [SerializeField] private int windowIndex = 7;
     [SerializeField] private int doorIndex = 8;
 
-    [Header("Настройки перемещения")]
+    [Header("Настройки перемещения и защиты")]
     [SerializeField] private float moveDelay = 4f;
     [SerializeField] private bool useStartIdInCam1 = true;
+    [SerializeField] private int doorClicksRequired = 3;
+    [SerializeField] private string windowResetCommand = "reset-lights";
+    [SerializeField] private bool listenKeyboardInput = true;
 
     private RouteState _state;
     private int _currentLocationIndex = -1;
     private AnimatronicId _currentId;
     private Coroutine _moveRoutine;
     private bool _isActive;
+    private int _doorClicks;
+    private readonly StringBuilder _inputBuffer = new StringBuilder();
 
     private void Start()
     {
         Activate();
     }
 
+    private void OnEnable()
+    {
+        if (Keyboard.current != null)
+            Keyboard.current.onTextInput += HandleTextInput;
+    }
+
+    private void OnDisable()
+    {
+        if (Keyboard.current != null)
+            Keyboard.current.onTextInput -= HandleTextInput;
+    }
+
+    private void HandleTextInput(char c)
+    {
+        if (!_isActive || !listenKeyboardInput)
+            return;
+
+        if (c == '\b')
+        {
+            if (_inputBuffer.Length > 0)
+                _inputBuffer.Length--;
+        }
+        else if (!char.IsControl(c))
+        {
+            _inputBuffer.Append(c);
+        }
+    }
+
+    private void Update()
+    {
+        if (!_isActive || !listenKeyboardInput)
+            return;
+
+        var kb = Keyboard.current;
+        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+        {
+            string line = _inputBuffer.ToString();
+            _inputBuffer.Clear();
+            SubmitCommand(line);
+        }
+    }
+
+    public void OnDoorTriggerClicked()
+    {
+        if (!_isActive || _state != RouteState.AtDoor)
+            return;
+
+        _doorClicks++;
+        if (_doorClicks >= doorClicksRequired)
+            RepelAttack();
+    }
+
+    public void SubmitCommand(string command)
+    {
+        if (!_isActive || string.IsNullOrWhiteSpace(command))
+            return;
+
+        if (_state == RouteState.AtWindow &&
+            command.Trim().Equals(windowResetCommand, StringComparison.OrdinalIgnoreCase))
+        {
+            RepelAttack();
+        }
+    }
+
     public void Activate()
     {
         if (_isActive || occupantsService == null)
             return;
-        
+
         _isActive = true;
-        _state = RouteState.Cam1_Showroom;
-        AnimatronicId startId = useStartIdInCam1 ? AnimatronicId.Octopus_Start : AnimatronicId.Octopus;
-        PlaceAt(cam1Index, startId);
+        _doorClicks = 0;
+        _inputBuffer.Clear();
+
+        if (useStartIdInCam1)
+        {
+            _state = RouteState.Cam1_Start;
+            PlaceAt(cam1Index, AnimatronicId.Octopus_Start);
+        }
+        else
+        {
+            _state = RouteState.Cam1_Active;
+            PlaceAt(cam1Index, AnimatronicId.Octopus);
+        }
+
         RestartLoop();
     }
 
     public void Deactivate()
     {
         _isActive = false;
-        if (_moveRoutine != null)
-        {
-            StopCoroutine(_moveRoutine);
-            _moveRoutine = null;
-        }
+        _doorClicks = 0;
+        StopMoveLoop();
         ClearCurrentLocation();
     }
 
@@ -72,17 +154,25 @@ public class OctopusController : MonoBehaviour
         if (!_isActive)
             return;
 
+        _doorClicks = 0;
         ClearCurrentLocation();
-        EnterCam3FromRepel();
+        EnterCam3();
         RestartLoop();
     }
 
     private void RestartLoop()
     {
-        if (_moveRoutine != null)
-            StopCoroutine(_moveRoutine);
-
+        StopMoveLoop();
         _moveRoutine = StartCoroutine(MoveLoop());
+    }
+
+    private void StopMoveLoop()
+    {
+        if (_moveRoutine == null)
+            return;
+
+        StopCoroutine(_moveRoutine);
+        _moveRoutine = null;
     }
 
     private IEnumerator MoveLoop()
@@ -101,17 +191,22 @@ public class OctopusController : MonoBehaviour
     {
         switch (_state)
         {
-            case RouteState.Cam1_Showroom:
+            case RouteState.Cam1_Start:
+                PlaceAt(cam1Index, AnimatronicId.Octopus);
+                _state = RouteState.Cam1_Active;
+                break;
+
+            case RouteState.Cam1_Active:
                 PlaceAt(cam2Index, AnimatronicId.Octopus);
                 _state = RouteState.Cam2;
                 break;
 
             case RouteState.Cam2:
-                EnterCam3RandomPosition();
+                EnterCam3();
                 break;
 
             case RouteState.Cam3_HallStart:
-                if (Random.value < 0.5f)
+                if (Random.value < 1f)
                 {
                     PlaceAt(cam4Index, AnimatronicId.Octopus);
                     _state = RouteState.Cam4_Workshop;
@@ -130,6 +225,7 @@ public class OctopusController : MonoBehaviour
 
             case RouteState.Cam4_Workshop:
                 PlaceAt(doorIndex, AnimatronicId.Octopus);
+                _doorClicks = 0;
                 _state = RouteState.AtDoor;
                 break;
 
@@ -145,21 +241,7 @@ public class OctopusController : MonoBehaviour
         }
     }
 
-    private void EnterCam3RandomPosition()
-    {
-        if (Random.value < 0.5f)
-        {
-            PlaceAt(cam3Index, AnimatronicId.Octopus);
-            _state = RouteState.Cam3_HallStart;
-        }
-        else
-        {
-            PlaceAt(cam3Index, AnimatronicId.Octopus_Window);
-            _state = RouteState.Cam3_HallEnd;
-        }
-    }
-
-    private void EnterCam3FromRepel()
+    private void EnterCam3()
     {
         if (Random.value < 0.5f)
         {
