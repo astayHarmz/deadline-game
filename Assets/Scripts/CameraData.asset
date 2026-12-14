@@ -27,3 +27,7 @@ MonoBehaviour:
     animatronics: 
   - cameraName: Vents
     animatronics: 
+  - cameraName: Window
+    animatronics: 
+  - cameraName: Door
+    animatronics: 00000000i

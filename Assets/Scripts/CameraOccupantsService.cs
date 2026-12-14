@@ -8,6 +8,11 @@ public class CameraOccupantsService : MonoBehaviour
 
     public event Action<int> OnCameraChanged;
 
+    private void Awake()
+    {
+        ClearAllCameras();
+    }
+
     public bool AddToCamera(int cameraIndex, AnimatronicId id)
     {
         if (!IsValidCamera(cameraIndex))
@@ -54,6 +59,15 @@ public class CameraOccupantsService : MonoBehaviour
 
         list.Clear();
         OnCameraChanged?.Invoke(cameraIndex);
+    }
+
+    public void ClearAllCameras()
+    {
+        if (cameraData == null || cameraData.cameras == null)
+            return;
+
+        for (int i = 0; i < cameraData.cameras.Count; i++)
+            ClearCamera(i);
     }
 
     private bool IsValidCamera(int cameraIndex)

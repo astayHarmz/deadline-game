@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 210546295}
   - component: {fileID: 210546297}
   - component: {fileID: 210546296}
+  - component: {fileID: 210546298}
   m_Layer: 5
   m_Name: CamerasViewAnimatronics
   m_TagString: Untagged
@@ -144,17 +145,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 210546294}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1467854826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &210546296
 MonoBehaviour:
@@ -194,6 +195,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 210546294}
   m_CullTransparentMesh: 1
+--- !u!114 &210546298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210546294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 4
+  m_AspectRatio: 1.7778
 --- !u!1 &361188931
 GameObject:
   m_ObjectHideFlags: 0
@@ -325,6 +340,7 @@ GameObject:
   - component: {fileID: 395141423}
   - component: {fileID: 395141425}
   - component: {fileID: 395141424}
+  - component: {fileID: 395141426}
   m_Layer: 5
   m_Name: OfficeViewAnimatronics
   m_TagString: Untagged
@@ -339,17 +355,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 395141422}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1293516851}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &395141424
 MonoBehaviour:
@@ -389,6 +405,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 395141422}
   m_CullTransparentMesh: 1
+--- !u!114 &395141426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395141422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 4
+  m_AspectRatio: 1.7778
+--- !u!1 &473989422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 473989423}
+  - component: {fileID: 473989424}
+  m_Layer: 0
+  m_Name: OctopusController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &473989423
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473989422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 431.61563, y: 318.94922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &473989424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473989422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd33a70577303284cbea69dd59d0085d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusController
+  occupantsService: {fileID: 1672436385}
+  cam1Index: 0
+  cam2Index: 1
+  cam3Index: 2
+  cam4Index: 3
+  cam5Index: 4
+  cam7Index: 6
+  windowIndex: 7
+  doorIndex: 8
+  moveDelay: 10
+  useStartIdInCam1: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,6 +1053,7 @@ GameObject:
   - component: {fileID: 1293516854}
   - component: {fileID: 1293516853}
   - component: {fileID: 1293516852}
+  - component: {fileID: 1293516855}
   m_Layer: 5
   m_Name: OfficeView
   m_TagString: Untagged
@@ -988,11 +1074,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 553365656}
+  - {fileID: 395141423}
   - {fileID: 1604647118}
   - {fileID: 642695638}
   - {fileID: 1336572636}
   - {fileID: 1481554573}
-  - {fileID: 395141423}
   m_Father: {fileID: 1081935069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1052,6 +1138,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1293516850}
   m_CullTransparentMesh: 1
+--- !u!114 &1293516855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293516850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c16984017a2ed2542b69cc1c98eeecc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OfficeOverlayController
+  officeController: {fileID: 1604647119}
+  occupantsService: {fileID: 1672436385}
+  cameraData: {fileID: 11400000, guid: 88b65630bb44a694791c65f799bb0251, type: 2}
+  overlayImage: {fileID: 395141424}
+  frameRate: 12
+  directionConfigs:
+  - direction: 2
+    cameraDataIndex: 7
+    variants:
+    - label: Hannie
+      occupants: 00000000i
+      staticSprite: {fileID: -2989421140963834167, guid: 9663b5d2bae37e640a6b296c6ebf755c, type: 3}
+      animFrames: []
+  - direction: 1
+    cameraDataIndex: 8
+    variants:
+    - label: Hannie
+      occupants: 00000000i
+      staticSprite: {fileID: 0}
+      animFrames:
+      - {fileID: 1504032513175245252, guid: 75e3b5f566e5f6c4da3f2a285ccb7d7b, type: 3}
+      - {fileID: 406559169744095154, guid: f16ed68fdc9784241aab34a4e5a2b086, type: 3}
+      - {fileID: 5126363623235484146, guid: 7b9c3b60753307b45ab25c313de08bc5, type: 3}
+      - {fileID: -6886756828162592024, guid: 76ccb31fe051a0c45a071ea9c7d51399, type: 3}
+      - {fileID: 5123934191060243925, guid: 505d8680ca149a545a08e8f6491c1c6e, type: 3}
+      - {fileID: -6363296944828818267, guid: 20c0934b0bd3d014b8ee6358e8c3ad7b, type: 3}
+      - {fileID: 6072998964728774463, guid: 1ee9bbbb5c36505458d2c82d6e6d3f48, type: 3}
+      - {fileID: 6712634373805737961, guid: b5a2146121290f94ca5fe6adf49b2db4, type: 3}
+      - {fileID: -6728478643299568073, guid: 55754d96e6205274289342bba3c15983, type: 3}
+      - {fileID: -337405078830256077, guid: 61359ab6c6203c548bfee0670848f8a9, type: 3}
+      - {fileID: 5807803705839863094, guid: e4f931912bbd2b444abcb3ae5ef6e043, type: 3}
+      - {fileID: -4973826994377996884, guid: 2106f6fd51a6b0c4f9013e6a91d0c5dc, type: 3}
+      - {fileID: 731130419147193508, guid: d8e6b61957b3991448a4799fd227a401, type: 3}
+      - {fileID: -7494941595536898534, guid: b3e0df7ab3e4a6a4995f6bef13b187f5, type: 3}
+      - {fileID: 7613009739003450158, guid: 7a7ba3d33b3e82d4c8fc001e84f8f0b5, type: 3}
+      - {fileID: 8448765593640474537, guid: a01d3ccdcfad50f48b9a583538c31f30, type: 3}
+      - {fileID: 2228209153436235783, guid: 682495673b0c29f40a507e2a217810db, type: 3}
+      - {fileID: 7598255771971892394, guid: 4a34b5ff8d6b8dd4f909616726c1bc4e, type: 3}
+      - {fileID: -7328878321080682008, guid: 1b7b1ce02b6345f41b9e6a9768ca806a, type: 3}
+      - {fileID: 4789988524118839745, guid: 1803f9db146dbf64daad76aa7643e8f6, type: 3}
+      - {fileID: 986750828445374041, guid: 9ef70bc3b5a64744692df89cc5f94db1, type: 3}
+      - {fileID: -8263303984228324936, guid: 84f020cd397c5bc4cbfc058651580f84, type: 3}
+      - {fileID: 5730592084100677956, guid: a77840cb841e09149b212e337dcbd0c4, type: 3}
+      - {fileID: 832669280516079373, guid: 34c7ff7501e99f9468d80c2a626a62d4, type: 3}
+      - {fileID: -1379085493373790143, guid: 7a9d27bba7d7c524eae1d0cc4f4fc894, type: 3}
+      - {fileID: 4648298508087544551, guid: 078c817a4753c26428f90216fd06845d, type: 3}
+      - {fileID: 1341123101344339728, guid: 0478652dd458ebb4ca015b788e84e89a, type: 3}
+      - {fileID: -7500060566627129835, guid: ca5eaff42fbfcf745937893b25932133, type: 3}
+      - {fileID: 949553667484162141, guid: 5e4a071f8cb6a3b449a12d7411d00e85, type: 3}
+      - {fileID: 8375059895182388555, guid: f19f0637a7b8741459d54c47dc1934a2, type: 3}
 --- !u!1 &1336572635
 GameObject:
   m_ObjectHideFlags: 0
@@ -1184,6 +1332,7 @@ GameObject:
   - component: {fileID: 1467854829}
   - component: {fileID: 1467854828}
   - component: {fileID: 1467854827}
+  - component: {fileID: 1467854830}
   m_Layer: 5
   m_Name: CamerasView
   m_TagString: Untagged
@@ -1203,8 +1352,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1956677179}
   - {fileID: 210546295}
+  - {fileID: 1956677179}
   m_Father: {fileID: 1081935069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1264,6 +1413,160 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1467854825}
   m_CullTransparentMesh: 1
+--- !u!114 &1467854830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467854825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a477270b54f0b9b4b83b9ed25905755e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraOverlayController
+  camerasController: {fileID: 642695639}
+  occupantsService: {fileID: 1672436385}
+  cameraData: {fileID: 11400000, guid: 88b65630bb44a694791c65f799bb0251, type: 2}
+  overlayImage: {fileID: 210546296}
+  frameRate: 12
+  cameraConfigs:
+  - cameraLabel: Showroom
+    variants:
+    - label: Start
+      occupants: 0600000005000000i
+      staticSprite: {fileID: -7340954963658002761, guid: f6dec48ef2b6bf841bb83eccb40e7757, type: 3}
+      animFrames: []
+    - label: Hannie Awaken
+      occupants: 0000000005000000i
+      staticSprite: {fileID: 4399320962813063347, guid: 0283c8e085e0cbb46bff846a5ac140b0, type: 3}
+      animFrames: []
+    - label: Ariki Awaken
+      occupants: 01000000i
+      staticSprite: {fileID: -4695911280384690231, guid: 24477823acfe86242827361e4b06e124, type: 3}
+      animFrames: []
+  - cameraLabel: Printing Room
+    variants:
+    - label: Ariki Passive
+      occupants: 01000000i
+      staticSprite: {fileID: 1319240529283518142, guid: 42e9db12b5a522d438773c18b1c49d08, type: 3}
+      animFrames: []
+    - label: Ariki Active
+      occupants: 02000000i
+      staticSprite: {fileID: 157475897102679644, guid: 2e9236fd98cad7a409d440b0144b8eda, type: 3}
+      animFrames: []
+    - label: Ariki Passive and Hannie
+      occupants: 0000000001000000i
+      staticSprite: {fileID: 6530223603905292310, guid: c0cc3b0a45aec334da746d2e7f19eb02, type: 3}
+      animFrames: []
+    - label: Ariki Active and Hannie
+      occupants: 0000000002000000i
+      staticSprite: {fileID: 8945210101210442608, guid: 3a3158398a2c60840976b5370e412111, type: 3}
+      animFrames: []
+    - label: Hannie Alone
+      occupants: 00000000i
+      staticSprite: {fileID: 8028069729444501403, guid: bd1facd848b0f0f48a70465432333837, type: 3}
+      animFrames: []
+  - cameraLabel: Hallway
+    variants:
+    - label: Ariki Passive
+      occupants: 01000000i
+      staticSprite: {fileID: -4598489622507837482, guid: 33e22b517a2bc294f9bdf51383eb2a1f, type: 3}
+      animFrames: []
+    - label: Ariki Active
+      occupants: 02000000i
+      staticSprite: {fileID: 3507294089719426081, guid: ad5db1ec805dc374b93e9fab59224cd1, type: 3}
+      animFrames: []
+    - label: Ariki Passive and Hannie to window
+      occupants: 0400000001000000i
+      staticSprite: {fileID: 1724332098242248089, guid: 5836f8a95033d394db99f73767a23bd2, type: 3}
+      animFrames: []
+    - label: Ariki Passive and Hannie to workshop
+      occupants: 0000000001000000i
+      staticSprite: {fileID: -6288938362098874412, guid: 6e2a0d9845f08fd44b4bf75188c8e11f, type: 3}
+      animFrames: []
+    - label: Ariki Active and Hannie to window
+      occupants: 0400000002000000i
+      staticSprite: {fileID: 8588501034784511079, guid: 06251fc747ce1fa41a47d412ae031079, type: 3}
+      animFrames: []
+    - label: Ariki Active and Hannie to workshop
+      occupants: 0000000002000000i
+      staticSprite: {fileID: -1778510523642150770, guid: a44af547f4a0b7145b9b7c6171be11cf, type: 3}
+      animFrames: []
+    - label: Hannie to window
+      occupants: 04000000i
+      staticSprite: {fileID: 4488522679666606720, guid: b75d632969f25614a85d535168ff2fb8, type: 3}
+      animFrames: []
+    - label: Hannie to workshop
+      occupants: 00000000i
+      staticSprite: {fileID: 4646519942540719135, guid: f5dafd61a8a613c43b38fbd1b518ee04, type: 3}
+      animFrames: []
+  - cameraLabel: Workshop
+    variants:
+    - label: Ariki Passive
+      occupants: 01000000i
+      staticSprite: {fileID: -6063165081100162357, guid: 6aab9b32be76b4844bd22471c8170ce0, type: 3}
+      animFrames: []
+    - label: Ariki Active
+      occupants: 02000000i
+      staticSprite: {fileID: 7737317659214599034, guid: 5876407a1480e3f4bb92ce3595b8bc3d, type: 3}
+      animFrames: []
+    - label: Ariki Passive and Hannie
+      occupants: 0000000001000000i
+      staticSprite: {fileID: 5129093651101365042, guid: f4e9226d4c46a314289176b8611634af, type: 3}
+      animFrames: []
+    - label: Ariki Active and Hannie
+      occupants: 0000000002000000i
+      staticSprite: {fileID: -2040407022416768307, guid: 6c08cd29690ae564fae0e834c4b9d3e9, type: 3}
+      animFrames: []
+    - label: Hannie
+      occupants: 00000000i
+      staticSprite: {fileID: 3425918396829091735, guid: e76af8bc3eb2884458f0c24e341e7a9b, type: 3}
+      animFrames: []
+  - cameraLabel: Breakroom
+    variants:
+    - label: Ariki Passive
+      occupants: 01000000i
+      staticSprite: {fileID: 2560118839531636229, guid: 02d3bfa551e2052409bed3d2c6fd0821, type: 3}
+      animFrames: []
+    - label: Ariki Active
+      occupants: 02000000i
+      staticSprite: {fileID: 2146083554420208766, guid: 1688cd23aadabd74aa8620b3253efb6f, type: 3}
+      animFrames: []
+    - label: Ariki Passive and Hannie
+      occupants: 0100000000000000i
+      staticSprite: {fileID: 8801868998485562442, guid: 8e91d0c897889c84f85552a596058126, type: 3}
+      animFrames: []
+    - label: Ariki Active and Hannie
+      occupants: 0000000002000000i
+      staticSprite: {fileID: 1042116616519048277, guid: 4e4e4278f99066f4bb8d65d81a815509, type: 3}
+      animFrames: []
+    - label: Hannie
+      occupants: 00000000i
+      staticSprite: {fileID: 4476402723285372358, guid: b93e98d91726a664faac04939a6f81f9, type: 3}
+      animFrames: []
+  - cameraLabel: Server
+    variants:
+    - label: Savva Hacking
+      occupants: 07000000i
+      staticSprite: {fileID: 403427666663326835, guid: b20eadb464de17e4d95fc137ca4560e8, type: 3}
+      animFrames: []
+    - label: Savva and Ariki Active
+      occupants: 0300000002000000i
+      staticSprite: {fileID: -3314341098904914923, guid: e366b49c1376b854196e44750efe4661, type: 3}
+      animFrames: []
+    - label: Savva Hacking and Ariki Active
+      occupants: 0700000002000000i
+      staticSprite: {fileID: -3314341098904914923, guid: e366b49c1376b854196e44750efe4661, type: 3}
+      animFrames: []
+  - cameraLabel: Vents
+    variants:
+    - label: Hannie
+      occupants: 00000000i
+      staticSprite: {fileID: 0}
+      animFrames:
+      - {fileID: 7401997640315656949, guid: 91f5c9450915bbe4ba7ef137ade9fffb, type: 3}
+      - {fileID: -4599204579676012821, guid: 1a515f8a908c1c84d93a2262c4be0ea8, type: 3}
 --- !u!1 &1481554572
 GameObject:
   m_ObjectHideFlags: 0
@@ -1645,6 +1948,51 @@ MonoBehaviour:
     - {fileID: -5743862935942998851, guid: 120144f3ba4fe4f419075148c031156e, type: 3}
     - {fileID: -5040517610591306838, guid: bd0045e3015774541a2d5ccdb9485f23, type: 3}
     - {fileID: -7402947337759647989, guid: e139c8fae2827c54cb99ac7f29cc56c4, type: 3}
+--- !u!1 &1672436384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1672436386}
+  - component: {fileID: 1672436385}
+  m_Layer: 0
+  m_Name: CameraOccupantsService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1672436385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672436384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6968c7e3ea473144b809fd03ea252d69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraOccupantsService
+  cameraData: {fileID: 11400000, guid: 88b65630bb44a694791c65f799bb0251, type: 2}
+--- !u!4 &1672436386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672436384}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 431.61563, y: 318.94922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1778418599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1968,3 +2316,5 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 1081935069}
   - {fileID: 896402005}
+  - {fileID: 1672436386}
+  - {fileID: 473989423}
