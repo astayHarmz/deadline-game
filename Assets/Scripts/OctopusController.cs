@@ -23,6 +23,7 @@ public class OctopusController : MonoBehaviour
 
     [Header("Связи")]
     [SerializeField] private CameraOccupantsService occupantsService;
+    [SerializeField] private VentButtonController ventButtonController;
 
     [Header("Индексы локаций в CameraData")]
     [SerializeField] private int cam1Index = 0;
@@ -40,12 +41,24 @@ public class OctopusController : MonoBehaviour
     [SerializeField] private int doorClicksRequired = 3;
     [SerializeField] private string windowResetCommand = "reset-lights";
     [SerializeField] private bool listenKeyboardInput = true;
+    [SerializeField] private float ventCloseRepelDelay = 5f;
+
+    [Header("Шкала гипноза")]
+    [SerializeField] private float hypnosisPerSecond = 1f;
+    [SerializeField] private float maxHypnosis = 100f;
+
+    public float Hypnosis { get; private set; }
+    public event Action<float> OnHypnosisChanged;
+    public event Action OnHypnosisCompleted;
 
     private RouteState _state;
     private int _currentLocationIndex = -1;
     private AnimatronicId _currentId;
     private Coroutine _moveRoutine;
+    private Coroutine _ventRepelRoutine;
     private bool _isActive;
+    private bool _hypnosisCompletedTriggered;
+    private int _lastLoggedHypnosisTen = 0;
     private int _doorClicks;
     private readonly StringBuilder _inputBuffer = new StringBuilder();
 
@@ -58,12 +71,22 @@ public class OctopusController : MonoBehaviour
     {
         if (Keyboard.current != null)
             Keyboard.current.onTextInput += HandleTextInput;
+
+        if (ventButtonController != null)
+            ventButtonController.OnVentStateChanged += HandleVentStateChanged;
+
+        EvaluateVentRepelTimer();
     }
 
     private void OnDisable()
     {
         if (Keyboard.current != null)
             Keyboard.current.onTextInput -= HandleTextInput;
+
+        if (ventButtonController != null)
+            ventButtonController.OnVentStateChanged -= HandleVentStateChanged;
+
+        StopVentRepelTimer();
     }
 
     private void HandleTextInput(char c)
@@ -84,16 +107,70 @@ public class OctopusController : MonoBehaviour
 
     private void Update()
     {
-        if (!_isActive || !listenKeyboardInput)
+        if (!_isActive)
             return;
 
-        var kb = Keyboard.current;
-        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+        if (listenKeyboardInput)
         {
-            string line = _inputBuffer.ToString();
-            _inputBuffer.Clear();
-            SubmitCommand(line);
+            var kb = Keyboard.current;
+            if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+            {
+                string line = _inputBuffer.ToString();
+                _inputBuffer.Clear();
+                SubmitCommand(line);
+            }
         }
+
+        UpdateHypnosis();
+    }
+
+    private void UpdateHypnosis()
+    {
+        if (!IsAtThreatPosition())
+            return;
+
+        int currentTen = Mathf.FloorToInt(Hypnosis / 10f);
+        if (currentTen > _lastLoggedHypnosisTen)
+        {
+            _lastLoggedHypnosisTen = currentTen;
+            Debug.Log($"[Octopus] Гипноз: {currentTen * 10}%");
+        }
+        
+        float next = Mathf.Min(maxHypnosis, Hypnosis + hypnosisPerSecond * Time.deltaTime);
+        if (!Mathf.Approximately(next, Hypnosis))
+        {
+            Hypnosis = next;
+            OnHypnosisChanged?.Invoke(Hypnosis);
+        }
+
+        if (!_hypnosisCompletedTriggered && Hypnosis >= maxHypnosis)
+        {
+            _hypnosisCompletedTriggered = true;
+            OnHypnosisCompleted?.Invoke();
+            HandleHypnosisCompleted();
+        }
+    }
+
+    private bool IsAtThreatPosition()
+    {
+        return _state == RouteState.AtDoor
+               || _state == RouteState.AtWindow
+               || _state == RouteState.Cam7_Vent;
+    }
+
+    private void ResetHypnosis()
+    {
+        _hypnosisCompletedTriggered = false;
+        if (Hypnosis > 0f)
+        {
+            Hypnosis = 0f;
+            OnHypnosisChanged?.Invoke(Hypnosis);
+        }
+    }
+
+    private void HandleHypnosisCompleted()
+    {
+        // Скример и смерть добавим позже
     }
 
     public void OnDoorTriggerClicked()
@@ -126,6 +203,7 @@ public class OctopusController : MonoBehaviour
         _isActive = true;
         _doorClicks = 0;
         _inputBuffer.Clear();
+        ResetHypnosis();
 
         if (useStartIdInCam1)
         {
@@ -145,7 +223,9 @@ public class OctopusController : MonoBehaviour
     {
         _isActive = false;
         _doorClicks = 0;
+        ResetHypnosis();
         StopMoveLoop();
+        StopVentRepelTimer();
         ClearCurrentLocation();
     }
 
@@ -155,9 +235,56 @@ public class OctopusController : MonoBehaviour
             return;
 
         _doorClicks = 0;
+        ResetHypnosis();
+        StopVentRepelTimer();
         ClearCurrentLocation();
         EnterCam3();
         RestartLoop();
+    }
+
+    private void HandleVentStateChanged(bool _)
+    {
+        EvaluateVentRepelTimer();
+    }
+
+    private void EvaluateVentRepelTimer()
+    {
+        bool shouldWait = _isActive
+                          && _state == RouteState.Cam7_Vent
+                          && ventButtonController != null
+                          && ventButtonController.IsVentClosed;
+
+        if (!shouldWait)
+        {
+            StopVentRepelTimer();
+            return;
+        }
+
+        if (_ventRepelRoutine == null)
+            _ventRepelRoutine = StartCoroutine(VentRepelRoutine());
+    }
+
+    private IEnumerator VentRepelRoutine()
+    {
+        yield return new WaitForSeconds(ventCloseRepelDelay);
+        _ventRepelRoutine = null;
+
+        if (_isActive
+            && _state == RouteState.Cam7_Vent
+            && ventButtonController != null
+            && ventButtonController.IsVentClosed)
+        {
+            RepelAttack();
+        }
+    }
+
+    private void StopVentRepelTimer()
+    {
+        if (_ventRepelRoutine == null)
+            return;
+
+        StopCoroutine(_ventRepelRoutine);
+        _ventRepelRoutine = null;
     }
 
     private void RestartLoop()
@@ -206,7 +333,7 @@ public class OctopusController : MonoBehaviour
                 break;
 
             case RouteState.Cam3_HallStart:
-                if (Random.value < 1f)
+                if (Random.value < 0.6f)
                 {
                     PlaceAt(cam4Index, AnimatronicId.Octopus);
                     _state = RouteState.Cam4_Workshop;
@@ -232,6 +359,7 @@ public class OctopusController : MonoBehaviour
             case RouteState.Cam5:
                 PlaceAt(cam7Index, AnimatronicId.Octopus);
                 _state = RouteState.Cam7_Vent;
+                EvaluateVentRepelTimer();
                 break;
 
             case RouteState.Cam7_Vent:
@@ -243,7 +371,7 @@ public class OctopusController : MonoBehaviour
 
     private void EnterCam3()
     {
-        if (Random.value < 0.5f)
+        if (Random.value < 0.8f)
         {
             PlaceAt(cam3Index, AnimatronicId.Octopus);
             _state = RouteState.Cam3_HallStart;
