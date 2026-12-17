@@ -58,7 +58,6 @@ public class OctopusController : MonoBehaviour
     private Coroutine _ventRepelRoutine;
     private bool _isActive;
     private bool _hypnosisCompletedTriggered;
-    private int _lastLoggedHypnosisTen = 0;
     private int _doorClicks;
     private readonly StringBuilder _inputBuffer = new StringBuilder();
 
@@ -128,13 +127,6 @@ public class OctopusController : MonoBehaviour
     {
         if (!IsAtThreatPosition())
             return;
-
-        int currentTen = Mathf.FloorToInt(Hypnosis / 10f);
-        if (currentTen > _lastLoggedHypnosisTen)
-        {
-            _lastLoggedHypnosisTen = currentTen;
-            Debug.Log($"[Octopus] Гипноз: {currentTen * 10}%");
-        }
         
         float next = Mathf.Min(maxHypnosis, Hypnosis + hypnosisPerSecond * Time.deltaTime);
         if (!Mathf.Approximately(next, Hypnosis))
@@ -235,7 +227,6 @@ public class OctopusController : MonoBehaviour
             return;
 
         _doorClicks = 0;
-        ResetHypnosis();
         StopVentRepelTimer();
         ClearCurrentLocation();
         EnterCam3();
