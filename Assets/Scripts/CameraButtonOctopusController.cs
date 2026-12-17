@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine.Events;
 using System;
 
-public class CameraButtonController : MonoBehaviour
+public class CameraButtonOctopusController : MonoBehaviour
 {
     [Serializable]
     public class CameraButtonData
