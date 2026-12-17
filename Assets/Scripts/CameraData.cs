@@ -7,11 +7,10 @@ public enum AnimatronicId
     Octopus = 0,
     Ariki_Passive = 1,
     Ariki_Active = 2,
-    Savva = 3,
+    Savva_Active = 3,
     Octopus_Window = 4,
     Ariki_Start = 5,
     Octopus_Start = 6,
-    Savva_Active = 7
 }
 
 [Serializable]

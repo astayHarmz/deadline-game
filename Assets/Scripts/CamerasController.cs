@@ -10,6 +10,7 @@ public class CamerasController : MonoBehaviour
     public struct CameraFeed
     {
         public string label;
+        public Button selectButton;
         public Sprite staticSprite;
         public Sprite[] animFrames;
     }
@@ -47,6 +48,8 @@ public class CamerasController : MonoBehaviour
         if (openCamerasButton != null)
             openCamerasButton.onClick.AddListener(OpenCameras);
 
+        RegisterCameraButtons();
+
         if (camerasRoot != null)
             camerasRoot.SetActive(false);
 
@@ -55,6 +58,14 @@ public class CamerasController : MonoBehaviour
 
         if (cameraFeedImage != null)
             cameraFeedImage.gameObject.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (openCamerasButton != null)
+            openCamerasButton.onClick.RemoveListener(OpenCameras);
+
+        UnregisterCameraButtons();
     }
 
     private void OnDisable()
@@ -92,12 +103,67 @@ public class CamerasController : MonoBehaviour
         else if (keyboard.digit7Key.wasPressedThisFrame) SelectCamera(6);
     }
 
-    public void OpenCameras()
+    private void RegisterCameraButtons()
     {
-        if (IsCamerasOpen || IsTransitioning)
+        if (cameras == null)
             return;
 
-        if (officeController != null && (officeController.IsTurning || officeController.IsInputLocked || officeController.CurrentDirection != OfficeController.Direction.Right_Vent))
+        for (int i = 0; i < cameras.Length; i++)
+        {
+            int index = i;
+            if (cameras[i].selectButton != null)
+                cameras[i].selectButton.onClick.AddListener(() => OnCameraButtonClicked(index));
+        }
+    }
+
+    private void UnregisterCameraButtons()
+    {
+        if (cameras == null)
+            return;
+
+        for (int i = 0; i < cameras.Length; i++)
+        {
+            if (cameras[i].selectButton != null)
+                cameras[i].selectButton.onClick.RemoveAllListeners();
+        }
+    }
+
+    private void OnCameraButtonClicked(int index)
+    {
+        if (IsTransitioning)
+            return;
+
+        if (!IsCamerasOpen)
+        {
+            if (!CanOpenCameras())
+                return;
+
+            CurrentCameraIndex = Mathf.Clamp(index, 0, Mathf.Max(0, cameras.Length - 1));
+            StartOpenRoutine();
+            return;
+        }
+
+        SelectCamera(index);
+    }
+
+    private bool CanOpenCameras()
+    {
+        if (IsCamerasOpen || IsTransitioning)
+            return false;
+
+        if (officeController != null &&
+            (officeController.IsTurning || officeController.IsInputLocked ||
+             officeController.CurrentDirection != OfficeController.Direction.Right_Vent))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public void OpenCameras()
+    {
+        if (!CanOpenCameras())
             return;
 
         StartOpenRoutine();

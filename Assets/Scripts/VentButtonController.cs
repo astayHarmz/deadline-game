@@ -20,8 +20,8 @@ public class VentButtonController : MonoBehaviour
     [SerializeField] private int ventCameraIndex = 6;
 
     [Header("Тексты кнопки")]
-    [SerializeField] private string closeLabel = "перекрыть воздуховод";
-    [SerializeField] private string openLabel = "открыть воздуховод";
+    [SerializeField] private string closeLabel = "перекрыть\nвоздуховод";
+    [SerializeField] private string openLabel = "открыть\nвоздуховод";
 
     [Header("Тайминги")]
     [SerializeField] private float autoOpenDelay = 15f;
@@ -36,6 +36,9 @@ public class VentButtonController : MonoBehaviour
 
     private void Awake()
     {
+        if (buttonLabel != null)
+            buttonLabel.textWrappingMode = TextWrappingModes.Normal;
+
         if (ventButton != null)
             ventButton.onClick.AddListener(OnVentButtonClicked);
 
@@ -154,6 +157,7 @@ public class VentButtonController : MonoBehaviour
         if (!visible || buttonLabel == null)
             return;
 
+        buttonLabel.textWrappingMode = TextWrappingModes.Normal;
         buttonLabel.text = _state == VentState.Closed ? openLabel : closeLabel;
     }
 }
