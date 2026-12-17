@@ -17,6 +17,7 @@ public class VentButtonController : MonoBehaviour
     [SerializeField] private CamerasController camerasController;
     [SerializeField] private Button ventButton;
     [SerializeField] private TMP_Text buttonLabel;
+    [SerializeField] private TabletBatteryController batteryController;
     [SerializeField] private int ventCameraIndex = 6;
 
     [Header("Тексты кнопки")]
@@ -151,7 +152,7 @@ public class VentButtonController : MonoBehaviour
         if (ventButton == null)
             return;
 
-        bool visible = IsViewingVentCamera() && _state != VentState.Cooldown;
+        bool visible = IsViewingVentCamera() && _state != VentState.Cooldown && (batteryController == null || !batteryController.IsDrained);
         ventButton.gameObject.SetActive(visible);
 
         if (!visible || buttonLabel == null)

@@ -18,6 +18,7 @@ public sealed class ArikiController : MonoBehaviour
     [SerializeField] private CameraOccupantsService occupantsService;
     [SerializeField] private CameraData cameraData;
     [SerializeField] private CamerasController camerasController;
+    [SerializeField] private TabletBatteryController batteryController;
 
     [Header("Индексы в CameraData")]
     [SerializeField] private int showroomIndex = 0;
@@ -65,7 +66,6 @@ public sealed class ArikiController : MonoBehaviour
 
         if (_state == State.WaitingForOctopus)
         {
-            // Смена спрайта Осьминога временно освобождает CAM 1 внутри одного кадра.
             var occupants = cameraData.cameras[showroomIndex].animatronics;
             if (occupants.Contains(AnimatronicId.Octopus_Start) || occupants.Contains(AnimatronicId.Octopus))
                 _octopusSeen = true;
@@ -76,7 +76,9 @@ public sealed class ArikiController : MonoBehaviour
 
         float delta = Time.deltaTime;
         bool performing = _state == State.Active || _state == State.ServerActive;
-        if (performing && camerasController.IsCamerasOpen && !camerasController.IsTransitioning &&
+        bool batteryOk = batteryController == null || !batteryController.IsDrained;
+
+        if (performing && batteryOk && camerasController.IsCamerasOpen && !camerasController.IsTransitioning &&
             camerasController.CurrentCameraIndex == _cameraIndex)
         {
             WatchTime += Mathf.Min(delta, _remaining);
@@ -100,7 +102,6 @@ public sealed class ArikiController : MonoBehaviour
 
     private void FinishPerformance(bool satisfied)
     {
-        // Визит на CAM 6 не меняет позицию на основном маршруте.
         if (_state != State.ServerActive)
         {
             if (satisfied)
