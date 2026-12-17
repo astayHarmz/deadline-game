@@ -1547,6 +1547,10 @@ MonoBehaviour:
       animFrames: []
   - cameraLabel: Server
     variants:
+    - label: Ariki Active
+      occupants: 02000000i
+      staticSprite: {fileID: -3314341098904914923, guid: e366b49c1376b854196e44750efe4661, type: 3}
+      animFrames: []
     - label: Savva Hacking
       occupants: 07000000i
       staticSprite: {fileID: 403427666663326835, guid: b20eadb464de17e4d95fc137ca4560e8, type: 3}
@@ -2308,6 +2312,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2117955535}
   m_CullTransparentMesh: 1
+--- !u!1 &2134201000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2134201001}
+  - component: {fileID: 2134201002}
+  m_Layer: 0
+  m_Name: ArikiController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2134201001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134201000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2134201002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134201000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87c4fcdaa0c244e492f8671ffbc31bed, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ArikiController
+  occupantsService: {fileID: 1672436385}
+  cameraData: {fileID: 11400000, guid: 88b65630bb44a694791c65f799bb0251, type: 2}
+  camerasController: {fileID: 642695639}
+  showroomIndex: 0
+  route: 01000000020000000400000003000000i
+  serverIndex: 5
+  showroomDelay: 5
+  passiveDuration: 5
+  activeDuration: 15
+  serverActiveDuration: 15
+  requiredWatchTime: 6
+  serverVisitChance: 0.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2318,3 +2378,4 @@ SceneRoots:
   - {fileID: 896402005}
   - {fileID: 1672436386}
   - {fileID: 473989423}
+  - {fileID: 2134201001}
