@@ -42,6 +42,7 @@ public sealed class ArikiController : MonoBehaviour
     private AnimatronicId _id;
     private float _remaining;
     private bool _octopusSeen;
+    private bool _attackTriggered;
 
     private void Start()
     {
@@ -110,10 +111,13 @@ public sealed class ArikiController : MonoBehaviour
                 _routePosition++;
             else
             {
+                if (_attackTriggered)
+                    return;
+
+                _attackTriggered = true;
                 _state = State.Attack;
                 WatchTime = 0f;
                 LeaveCamera();
-                Debug.Log("[Ariki] Атака в офисе.", this);
                 OnAttack?.Invoke();
                 return;
             }
