@@ -2497,7 +2497,13 @@ MonoBehaviour:
   - {fileID: -8556153337439913670, guid: a822e77bdd0284b40a6d745b30bc0c7b, type: 3}
   frameRate: 24
   playOnEnable: 1
-  alpha: 0.1
+  camerasController: {fileID: 642695639}
+  cameraData: {fileID: 11400000, guid: 88b65630bb44a694791c65f799bb0251, type: 2}
+  batteryController: {fileID: 1375427720}
+  idleNoiseAlpha: 0.05
+  drainedNoiseAlpha: 0.9
+  burstAlpha: 1
+  burstDuration: 0.2
 --- !u!114 &1109594937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2959,12 +2965,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TabletBatteryController
   camerasController: {fileID: 642695639}
   batteryFillImage: {fileID: 1666159411}
-  staticNoiseImage: {fileID: 1109594934}
   maxViewDuration: 15
   rechargePercentPerSecond: 5
   rechargeDelayAfterDrain: 3
-  idleNoiseAlpha: 0.05
-  drainedNoiseAlpha: 0.9
 --- !u!4 &1375427721
 Transform:
   m_ObjectHideFlags: 0

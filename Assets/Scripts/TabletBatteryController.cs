@@ -7,16 +7,11 @@ public sealed class TabletBatteryController : MonoBehaviour
     [Header("Связи")]
     [SerializeField] private CamerasController camerasController;
     [SerializeField] private Image batteryFillImage;
-    [SerializeField] private Image staticNoiseImage;
 
     [Header("Батарея и тайминги (в секундах)")]
     [SerializeField, Min(0.1f)] private float maxViewDuration = 15f;
     [SerializeField, Min(0f)] private float rechargePercentPerSecond = 5f;
     [SerializeField, Min(0f)] private float rechargeDelayAfterDrain = 3f;
-
-    [Header("Прозрачность помех")]
-    [SerializeField, Range(0f, 1f)] private float idleNoiseAlpha = 0.25f;
-    [SerializeField, Range(0f, 1f)] private float drainedNoiseAlpha = 1f;
 
     public float BatteryNormalized { get; private set; } = 1f;
     public bool IsDrained => BatteryNormalized <= 0f;
@@ -33,20 +28,6 @@ public sealed class TabletBatteryController : MonoBehaviour
         UpdateVisuals();
     }
 
-    private void OnEnable()
-    {
-        if (camerasController != null)
-            camerasController.OnCamerasStateChanged += HandleCamerasStateChanged;
-
-        UpdateVisuals();
-    }
-
-    private void OnDisable()
-    {
-        if (camerasController != null)
-            camerasController.OnCamerasStateChanged -= HandleCamerasStateChanged;
-    }
-
     private void Update()
     {
         bool viewingCameras = camerasController != null
@@ -61,11 +42,6 @@ public sealed class TabletBatteryController : MonoBehaviour
             RechargeBattery(Time.deltaTime);
         }
 
-        UpdateVisuals();
-    }
-
-    private void HandleCamerasStateChanged(bool isOpen)
-    {
         UpdateVisuals();
     }
 
@@ -110,12 +86,5 @@ public sealed class TabletBatteryController : MonoBehaviour
     {
         if (batteryFillImage != null)
             batteryFillImage.fillAmount = BatteryNormalized;
-
-        if (staticNoiseImage != null)
-        {
-            Color color = staticNoiseImage.color;
-            color.a = IsDrained ? drainedNoiseAlpha : idleNoiseAlpha;
-            staticNoiseImage.color = color;
-        }
     }
 }
