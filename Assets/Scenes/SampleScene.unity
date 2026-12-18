@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SavvaController
   occupantsService: {fileID: 1672436385}
   cam6Index: 5
-  hackInterval: 5
+  hackInterval: 60
   promptTimeout: 20
   minigameTimeout: 25
 --- !u!4 &32768250
@@ -668,6 +668,27 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1153588398610751455, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
   m_PrefabInstance: {fileID: 103493919}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &103493925 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 730701406541968111, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
+  m_PrefabInstance: {fileID: 103493919}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &103493926 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7587665025646447195, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
+  m_PrefabInstance: {fileID: 103493919}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &103493927 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1700436747386529014, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
+  m_PrefabInstance: {fileID: 103493919}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &156030961 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8792479394394620454, guid: d9fb7151ace01a4489b1c186c2607cb9, type: 3}
@@ -1537,6 +1558,61 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &642614753
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642614755}
+  - component: {fileID: 642614754}
+  m_Layer: 0
+  m_Name: EndGameController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &642614754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642614753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94769f5451e5cbc4c88cd032da001c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndGameController
+  victoryRoot: {fileID: 0}
+  gameOverRoot: {fileID: 0}
+  officeController: {fileID: 1604647119}
+  computerController: {fileID: 2076119123}
+  octopusController: {fileID: 473989424}
+  arikiController: {fileID: 2134201002}
+  savvaController: {fileID: 32768249}
+  savvaMinigameController: {fileID: 32768251}
+  cmdController: {fileID: 103493923}
+  aiWindowController: {fileID: 0}
+  extraBehavioursToDisable: []
+--- !u!4 &642614755
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642614753}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 451.27606, y: 216.6218, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3563,30 +3639,27 @@ MonoBehaviour:
   choiceButtonPrefab: {fileID: 4669382412886260469, guid: 404ef5ec7b85878469d9dd2a165aaec5, type: 3}
   charactersPerSecond: 32
   choiceInterval: 10
+  lines:
+  - "\u0421\u043C\u043E\u0442\u0440\u044E \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443 \u0440\u0435\u043F\u043E\u0437\u0438\u0442\u043E\u0440\u0438\u044F. \u041E\u0441\u043D\u043E\u0432\u043D\u044B\u0435 \u043C\u043E\u0434\u0443\u043B\u0438 \u043D\u0430 \u043C\u0435\u0441\u0442\u0435, \u043D\u043E \u0432 \u043A\u043E\u0440\u043D\u0435 \u043D\u0435\u0442 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F, \u043A\u0430\u043A \u044D\u0442\u043E \u0437\u0430\u043F\u0443\u0441\u043A\u0430\u0442\u044C."
+  - "\u0414\u0430\u043B\u044C\u0448\u0435 \u0440\u0430\u0437\u0431\u0435\u0440\u0443 \u043A\u043E\u043D\u0444\u0438\u0433\u0438. \u0427\u0430\u0441\u0442\u044C \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043E\u0432 \u0437\u0430\u0445\u0430\u0440\u0434\u043A\u043E\u0436\u0435\u043D\u0430, \u0438\u0445 \u043B\u0443\u0447\u0448\u0435 \u0432\u044B\u043D\u0435\u0441\u0442\u0438, \u0438\u043D\u0430\u0447\u0435 \u043D\u0430 \u0434\u0440\u0443\u0433\u043E\u0439 \u043C\u0430\u0448\u0438\u043D\u0435 \u043F\u0440\u043E\u0435\u043A\u0442 \u043D\u0435 \u0432\u0441\u0442\u0430\u043D\u0435\u0442."
+  - "\u041F\u0440\u043E\u0432\u0435\u0440\u044F\u044E \u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E\u0441\u0442\u0438. \u041D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u0430\u043A\u0435\u0442\u043E\u0432 \u0442\u044F\u043D\u0443\u0442 \u0441\u0442\u0430\u0440\u044B\u0435 \u0432\u0435\u0440\u0441\u0438\u0438, \u0438\u0437-\u0437\u0430 \u044D\u0442\u043E\u0433\u043E \u0441\u0431\u043E\u0440\u043A\u0430 \u043C\u043E\u0436\u0435\u0442 \u0440\u0430\u0437\u044A\u0435\u0445\u0430\u0442\u044C\u0441\u044F."
+  - "\u041D\u0430\u0448\u0451\u043B \u043C\u0435\u0441\u0442\u043E, \u0433\u0434\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u0431\u0435\u0437 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438. \u0415\u0441\u043B\u0438 \u0444\u0430\u0439\u043B \u043F\u0443\u0441\u0442\u043E\u0439, \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0430 \u0443\u043F\u0430\u0434\u0451\u0442 \u0435\u0449\u0451 \u0434\u043E \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E \u0446\u0438\u043A\u043B\u0430."
+  - "\u0421\u043E\u0431\u0438\u0440\u0430\u044E \u0447\u0435\u0440\u043D\u043E\u0432\u0438\u043A Dockerfile. \u0411\u0430\u0437\u043E\u0432\u044B\u0439 \u043E\u0431\u0440\u0430\u0437 \u043C\u043E\u0436\u043D\u043E \u0432\u0437\u044F\u0442\u044C \u043B\u0435\u0433\u0447\u0435, \u0442\u043E\u0433\u0434\u0430 \u043A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440 \u0431\u0443\u0434\u0435\u0442 \u043F\u043E\u0434\u043D\u0438\u043C\u0430\u0442\u044C\u0441\u044F \u0431\u044B\u0441\u0442\u0440\u0435\u0435."
+  - "\u041F\u0438\u0448\u0443 \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0439 \u0441\u0446\u0435\u043D\u0430\u0440\u0438\u0439 \u0437\u0430\u043F\u0443\u0441\u043A\u0430: \u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E\u0441\u0442\u0438, \u0441\u0431\u043E\u0440\u043A\u0430, \u043F\u043E\u0442\u043E\u043C \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430, \u0447\u0442\u043E \u0441\u0435\u0440\u0432\u0438\u0441 \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442."
+  - "\u0415\u0449\u0451 \u0440\u0430\u0437 \u043F\u0440\u043E\u0445\u043E\u0436\u0443\u0441\u044C \u043F\u043E \u0438\u043C\u0435\u043D\u0430\u043C. \u0421\u0435\u0439\u0447\u0430\u0441 \u0447\u0430\u0441\u0442\u044C \u0444\u0443\u043D\u043A\u0446\u0438\u0439 \u043D\u0430\u0437\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0442\u0430\u043A, \u0447\u0442\u043E \u043F\u043E \u043D\u0438\u043C \u043D\u0435 \u043F\u043E\u043D\u044F\u0442\u044C, \u0447\u0442\u043E \u043E\u043D\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u044E\u0442."
+  - "\u0421\u0432\u0435\u0440\u044F\u044E, \u0447\u0442\u043E \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0438 \u043B\u043E\u0433\u0438\u043A\u0430 \u043D\u0435 \u0440\u0430\u0437\u044A\u0435\u0445\u0430\u043B\u0438\u0441\u044C. \u041A\u043D\u043E\u043F\u043A\u0438 \u043D\u0430 \u043C\u0435\u0441\u0442\u0435, \u0430 \u0432\u043E\u0442 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u043C\u0435\u0436\u0434\u0443 \u043D\u0438\u043C\u0438 \u043D\u0435 \u0441\u0432\u044F\u0437\u0430\u043D\u044B."
+  choices:
+  - "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438 \u043F\u0438\u0441\u0430\u0442\u044C DockerFile, \u0430 \u043F\u043E\u0442\u043E\u043C \u043F\u0440\u0438\u0441\u0442\u0443\u043F\u0438 \u043A \u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E\u0441\u0442\u044F\u043C \u0432 \u043F\u0440\u043E\u0435\u043A\u0442\u0435."
+  - "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u043F\u043E\u0447\u0438\u043D\u0438 \u0437\u0430\u043F\u0443\u0441\u043A, \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430\u0446\u0438\u044E \u043E\u0441\u0442\u0430\u0432\u044C \u043D\u0430 \u043F\u043E\u0442\u043E\u043C."
+  - "\u0412\u044B\u043D\u0435\u0441\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0432 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0444\u0430\u0439\u043B \u0438 \u043D\u0435 \u0442\u0440\u043E\u0433\u0430\u0439 \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441."
+  - "\u041F\u0440\u043E\u0432\u0435\u0440\u044C, \u0447\u0442\u043E \u0431\u0443\u0434\u0435\u0442, \u0435\u0441\u043B\u0438 \u0432\u0445\u043E\u0434\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u043F\u0443\u0441\u0442\u044B\u0435."
+  - "\u0423\u0441\u043A\u043E\u0440\u044C \u0441\u0431\u043E\u0440\u043A\u0443: \u0443\u0431\u0435\u0440\u0438 \u043B\u0438\u0448\u043D\u0438\u0435 \u043F\u0430\u043A\u0435\u0442\u044B \u0438 \u043E\u0441\u0442\u0430\u0432\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0443\u0436\u043D\u044B\u0435."
+  - "\u041E\u0441\u0442\u0430\u0432\u044C \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443 \u043A\u0430\u043A \u0435\u0441\u0442\u044C \u0438 \u0434\u043E\u043F\u0438\u0448\u0438 \u043A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0438 \u043A \u043C\u043E\u0434\u0443\u043B\u044F\u043C."
+  - "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u0432\u044F\u0436\u0438 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u043A\u043D\u043E\u043F\u043E\u043A, \u043F\u043E\u0442\u043E\u043C \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0439\u0441\u044F \u043A \u0442\u0435\u043A\u0441\u0442\u0443."
+  - "\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u0443\u0439 \u0444\u0443\u043D\u043A\u0446\u0438\u0438 \u0442\u0430\u043A, \u0447\u0442\u043E\u0431\u044B \u043F\u043E \u0438\u043C\u0435\u043D\u0438 \u0431\u044B\u043B\u043E \u044F\u0441\u043D\u043E, \u0447\u0442\u043E \u043E\u043D\u0438 \u0434\u0435\u043B\u0430\u044E\u0442."
   percentPerSecond: 0.5
   speedStep: 0.5
   minSpeed: 0.25
---- !u!224 &103493925 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 730701406541968111, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
-  m_PrefabInstance: {fileID: 103493919}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &103493926 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7587665025646447195, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
-  m_PrefabInstance: {fileID: 103493919}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &103493927 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1700436747386529014, guid: 6a2583b8ab86f084996f8d8011ef4ff2, type: 3}
-  m_PrefabInstance: {fileID: 103493919}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &2117955535
 GameObject:
   m_ObjectHideFlags: 0
@@ -3758,8 +3831,8 @@ MonoBehaviour:
   showroomIndex: 0
   route: 01000000020000000400000003000000i
   serverIndex: 5
-  showroomDelay: 5
-  passiveDuration: 5
+  showroomDelay: 10
+  passiveDuration: 10
   activeDuration: 15
   serverActiveDuration: 15
   requiredWatchTime: 6
@@ -3778,6 +3851,7 @@ SceneRoots:
   - {fileID: 2134201001}
   - {fileID: 32768250}
   - {fileID: 1375427721}
+  - {fileID: 642614755}
   - {fileID: 103493919}
   - {fileID: 768427225}
   - {fileID: 619043738}
