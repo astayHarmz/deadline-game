@@ -24,6 +24,7 @@ public class OctopusController : MonoBehaviour
     [Header("Связи")]
     [SerializeField] private CameraOccupantsService occupantsService;
     [SerializeField] private VentButtonController ventButtonController;
+    [SerializeField] private CmdController cmdController;
 
     [Header("Индексы локаций в CameraData")]
     [SerializeField] private int cam1Index = 0;
@@ -39,8 +40,6 @@ public class OctopusController : MonoBehaviour
     [SerializeField] private float moveDelay = 4f;
     [SerializeField] private bool useStartIdInCam1 = true;
     [SerializeField] private int doorClicksRequired = 3;
-    [SerializeField] private string windowResetCommand = "reset-lights";
-    [SerializeField] private bool listenKeyboardInput = true;
     [SerializeField] private float ventCloseRepelDelay = 5f;
 
     [Header("Шкала гипноза")]
@@ -68,57 +67,30 @@ public class OctopusController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (Keyboard.current != null)
-            Keyboard.current.onTextInput += HandleTextInput;
-
         if (ventButtonController != null)
             ventButtonController.OnVentStateChanged += HandleVentStateChanged;
+
+        if (cmdController != null)
+            cmdController.OnResetLightsCommandSubmitted += HandleResetLightsCommand;
 
         EvaluateVentRepelTimer();
     }
 
     private void OnDisable()
     {
-        if (Keyboard.current != null)
-            Keyboard.current.onTextInput -= HandleTextInput;
-
         if (ventButtonController != null)
             ventButtonController.OnVentStateChanged -= HandleVentStateChanged;
 
+        if (cmdController != null)
+            cmdController.OnResetLightsCommandSubmitted -= HandleResetLightsCommand;
+
         StopVentRepelTimer();
-    }
-
-    private void HandleTextInput(char c)
-    {
-        if (!_isActive || !listenKeyboardInput)
-            return;
-
-        if (c == '\b')
-        {
-            if (_inputBuffer.Length > 0)
-                _inputBuffer.Length--;
-        }
-        else if (!char.IsControl(c))
-        {
-            _inputBuffer.Append(c);
-        }
     }
 
     private void Update()
     {
         if (!_isActive)
             return;
-
-        if (listenKeyboardInput)
-        {
-            var kb = Keyboard.current;
-            if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
-            {
-                string line = _inputBuffer.ToString();
-                _inputBuffer.Clear();
-                SubmitCommand(line);
-            }
-        }
 
         UpdateHypnosis();
     }
@@ -175,17 +147,6 @@ public class OctopusController : MonoBehaviour
             RepelAttack();
     }
 
-    public void SubmitCommand(string command)
-    {
-        if (!_isActive || string.IsNullOrWhiteSpace(command))
-            return;
-
-        if (_state == RouteState.AtWindow &&
-            command.Trim().Equals(windowResetCommand, StringComparison.OrdinalIgnoreCase))
-        {
-            RepelAttack();
-        }
-    }
 
     public void Activate()
     {
@@ -393,5 +354,12 @@ public class OctopusController : MonoBehaviour
             occupantsService.RemoveFromCamera(_currentLocationIndex, _currentId);
 
         _currentLocationIndex = -1;
+    }
+
+    private void HandleResetLightsCommand()
+    {
+        Debug.Log($"[Octopus] reset-lights, state={_state}", this);
+        if (_state == RouteState.AtWindow)
+            RepelAttack();
     }
 }

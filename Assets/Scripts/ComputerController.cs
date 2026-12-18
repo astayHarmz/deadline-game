@@ -11,8 +11,12 @@ public sealed class ComputerController : MonoBehaviour
     [SerializeField] private GameObject computerRoot;
     [SerializeField] private OfficeController officeController;
     [SerializeField] private SavvaController savvaController;
+    [SerializeField] private GameObject blueScreen;
+
+    public bool IsBlueScreen { get; private set; }
 
     public bool IsComputerOpen { get; private set; }
+    public bool IsCloseLocked { get; private set; }
 
     public event Action<bool> OnComputerStateChanged;
 
@@ -26,6 +30,9 @@ public sealed class ComputerController : MonoBehaviour
 
         if (computerRoot != null)
             computerRoot.SetActive(false);
+        
+        if (blueScreen != null)
+            blueScreen.SetActive(false);
     }
 
     private void OnDestroy()
@@ -39,6 +46,7 @@ public sealed class ComputerController : MonoBehaviour
 
     private void OnDisable()
     {
+        SetCloseLocked(false);
         SetOfficeInputLocked(false);
     }
 
@@ -48,8 +56,23 @@ public sealed class ComputerController : MonoBehaviour
             return;
 
         var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        if (!IsCloseLocked && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             CloseComputer();
+    }
+
+    public void TriggerPermanentBlueScreen()
+    {
+        IsBlueScreen = true;
+        SetCloseLocked(false);
+        SyncPermanentBlueScreen();
+    }
+
+    public void SetCloseLocked(bool locked)
+    {
+        IsCloseLocked = locked;
+
+        if (closeComputerButton != null)
+            closeComputerButton.interactable = !locked;
     }
 
     public void ToggleComputer()
@@ -71,12 +94,22 @@ public sealed class ComputerController : MonoBehaviour
         if (computerRoot != null)
             computerRoot.SetActive(true);
 
+        SyncPermanentBlueScreen();
         OnComputerStateChanged?.Invoke(true);
+    }
+
+    private void SyncPermanentBlueScreen()
+    {
+        if (!IsBlueScreen || blueScreen == null)
+            return;
+
+        blueScreen.transform.SetAsLastSibling();
+        blueScreen.SetActive(true);
     }
 
     public void CloseComputer()
     {
-        if (!IsComputerOpen)
+        if (!IsComputerOpen || IsCloseLocked)
             return;
 
         IsComputerOpen = false;
