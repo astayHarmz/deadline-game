@@ -49,6 +49,7 @@ public class OctopusController : MonoBehaviour
     public float Hypnosis { get; private set; }
     public event Action<float> OnHypnosisChanged;
     public event Action OnHypnosisCompleted;
+    public bool IsInVent => _state == RouteState.Cam7_Vent;
 
     private RouteState _state;
     private int _currentLocationIndex = -1;
@@ -115,7 +116,6 @@ public class OctopusController : MonoBehaviour
         {
             _hypnosisCompletedTriggered = true;
             OnHypnosisCompleted?.Invoke();
-            HandleHypnosisCompleted();
         }
     }
 
@@ -134,11 +134,6 @@ public class OctopusController : MonoBehaviour
             Hypnosis = 0f;
             OnHypnosisChanged?.Invoke(Hypnosis);
         }
-    }
-
-    private void HandleHypnosisCompleted()
-    {
-        // Скример и смерть добавим позже
     }
 
     public void OnDoorTriggerClicked()
@@ -283,7 +278,7 @@ public class OctopusController : MonoBehaviour
                 break;
 
             case RouteState.Cam3_HallStart:
-                if (Random.value < 0.6f)
+                if (Random.value < 0f)
                 {
                     PlaceAt(cam4Index, AnimatronicId.Octopus);
                     _state = RouteState.Cam4_Workshop;
@@ -321,7 +316,7 @@ public class OctopusController : MonoBehaviour
 
     private void EnterCam3()
     {
-        if (Random.value < 0.8f)
+        if (Random.value < 1f)
         {
             PlaceAt(cam3Index, AnimatronicId.Octopus);
             _state = RouteState.Cam3_HallStart;

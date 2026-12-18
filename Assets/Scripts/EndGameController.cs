@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public sealed class EndGameController : MonoBehaviour
 {
@@ -11,8 +12,8 @@ public sealed class EndGameController : MonoBehaviour
     }
 
     [Header("Экраны финала")]
-    [SerializeField] private GameObject victoryRoot;
-    [SerializeField] private GameObject gameOverRoot;
+    [SerializeField] private string gameOverSceneName;
+    [SerializeField] private string victorySceneName;
 
     [Header("Системы для остановки")]
     [SerializeField] private OfficeController officeController;
@@ -25,20 +26,18 @@ public sealed class EndGameController : MonoBehaviour
     [SerializeField] private AiWindowController aiWindowController;
     [SerializeField] private MonoBehaviour[] extraBehavioursToDisable;
 
+    
+    [Header("Анимация скримеров")]
+    [SerializeField] private JumpscareController jumpscareController;
+
     public EndState CurrentEndState { get; private set; } = EndState.None;
     public bool IsEnded => CurrentEndState != EndState.None;
 
     public event Action<string> OnGameOver;
     public event Action OnVictory;
 
-    private void Awake()
-    {
-        if (victoryRoot != null)
-            victoryRoot.SetActive(false);
+    private bool _lastOctopusWasInVent;
 
-        if (gameOverRoot != null)
-            gameOverRoot.SetActive(false);
-    }
 
     private void OnEnable()
     {
@@ -78,9 +77,6 @@ public sealed class EndGameController : MonoBehaviour
         CurrentEndState = EndState.Victory;
         StopGameplaySystems();
 
-        if (victoryRoot != null)
-            victoryRoot.SetActive(true);
-
         OnVictory?.Invoke();
     }
 
@@ -92,10 +88,25 @@ public sealed class EndGameController : MonoBehaviour
         CurrentEndState = EndState.GameOver;
         StopGameplaySystems();
 
-        if (gameOverRoot != null)
-            gameOverRoot.SetActive(true);
+        JumpscareController.JumpscareType type = reason == "ArikiAttack"
+            ? JumpscareController.JumpscareType.Ariki
+            : (octopusController != null && octopusController.IsInVent)
+                ? JumpscareController.JumpscareType.OctopusVent
+                : JumpscareController.JumpscareType.OctopusDefault;
+
+        if (jumpscareController != null)
+            jumpscareController.Play(type, LoadGameOverScene);
+        else
+            LoadGameOverScene();
 
         OnGameOver?.Invoke(reason);
+    }
+
+    private void LoadGameOverScene()
+    {
+        Time.timeScale = 1f;
+        if (!string.IsNullOrEmpty(gameOverSceneName))
+            SceneManager.LoadScene(gameOverSceneName);
     }
 
     public void HandleArikiAttack()
@@ -105,6 +116,7 @@ public sealed class EndGameController : MonoBehaviour
 
     private void HandleOctopusAttack()
     {
+        _lastOctopusWasInVent = octopusController != null && octopusController.IsInVent;
         TriggerGameOver("OctopusHypnosis");
     }
 
