@@ -1684,7 +1684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndGameController
   gameOverSceneName: GameOver
-  victorySceneName: 
+  victorySceneName: Victory
   officeController: {fileID: 1604647119}
   computerController: {fileID: 2076119123}
   octopusController: {fileID: 473989424}

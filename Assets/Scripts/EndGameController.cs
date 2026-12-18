@@ -76,8 +76,15 @@ public sealed class EndGameController : MonoBehaviour
 
         CurrentEndState = EndState.Victory;
         StopGameplaySystems();
-
         OnVictory?.Invoke();
+        LoadVictoryScene();
+    }
+
+    private void LoadVictoryScene()
+    {
+        Time.timeScale = 1f;
+        if (!string.IsNullOrEmpty(victorySceneName))
+            SceneManager.LoadScene(victorySceneName);
     }
 
     public void TriggerGameOver(string reason)

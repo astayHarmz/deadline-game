@@ -278,7 +278,7 @@ public class OctopusController : MonoBehaviour
                 break;
 
             case RouteState.Cam3_HallStart:
-                if (Random.value < 0f)
+                if (Random.value < 0.6f)
                 {
                     PlaceAt(cam4Index, AnimatronicId.Octopus);
                     _state = RouteState.Cam4_Workshop;
@@ -316,7 +316,7 @@ public class OctopusController : MonoBehaviour
 
     private void EnterCam3()
     {
-        if (Random.value < 1f)
+        if (Random.value < 0.8f)
         {
             PlaceAt(cam3Index, AnimatronicId.Octopus);
             _state = RouteState.Cam3_HallStart;
