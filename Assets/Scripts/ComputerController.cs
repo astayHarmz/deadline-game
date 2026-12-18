@@ -30,9 +30,8 @@ public sealed class ComputerController : MonoBehaviour
 
         if (computerRoot != null)
             computerRoot.SetActive(false);
-        
-        if (blueScreen != null)
-            blueScreen.SetActive(false);
+
+        SyncBlueScreen();
     }
 
     private void OnDestroy()
@@ -48,6 +47,9 @@ public sealed class ComputerController : MonoBehaviour
     {
         SetCloseLocked(false);
         SetOfficeInputLocked(false);
+
+        if (blueScreen != null)
+            blueScreen.SetActive(false);
     }
 
     private void Update()
@@ -64,7 +66,7 @@ public sealed class ComputerController : MonoBehaviour
     {
         IsBlueScreen = true;
         SetCloseLocked(false);
-        SyncPermanentBlueScreen();
+        SyncBlueScreen();
     }
 
     public void SetCloseLocked(bool locked)
@@ -94,17 +96,20 @@ public sealed class ComputerController : MonoBehaviour
         if (computerRoot != null)
             computerRoot.SetActive(true);
 
-        SyncPermanentBlueScreen();
+        SyncBlueScreen();
         OnComputerStateChanged?.Invoke(true);
     }
 
-    private void SyncPermanentBlueScreen()
+    private void SyncBlueScreen()
     {
-        if (!IsBlueScreen || blueScreen == null)
+        if (blueScreen == null)
             return;
 
-        blueScreen.transform.SetAsLastSibling();
-        blueScreen.SetActive(true);
+        bool shouldShow = IsBlueScreen && IsComputerOpen;
+        if (shouldShow)
+            blueScreen.transform.SetAsLastSibling();
+
+        blueScreen.SetActive(shouldShow);
     }
 
     public void CloseComputer()
@@ -117,6 +122,7 @@ public sealed class ComputerController : MonoBehaviour
         if (computerRoot != null)
             computerRoot.SetActive(false);
 
+        SyncBlueScreen();
         SetOfficeInputLocked(false);
         OnComputerStateChanged?.Invoke(false);
     }

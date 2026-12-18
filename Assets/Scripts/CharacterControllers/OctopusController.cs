@@ -60,6 +60,9 @@ public class OctopusController : MonoBehaviour
     private int _doorClicks;
     private readonly StringBuilder _inputBuffer = new StringBuilder();
 
+    private bool IsVentClosed() =>
+        ventButtonController != null && ventButtonController.IsVentClosed;
+
     private void Start()
     {
         Activate();
@@ -92,6 +95,7 @@ public class OctopusController : MonoBehaviour
         if (!_isActive)
             return;
 
+        EvaluateVentRepelTimer();
         UpdateHypnosis();
     }
 
@@ -202,9 +206,8 @@ public class OctopusController : MonoBehaviour
     private void EvaluateVentRepelTimer()
     {
         bool shouldWait = _isActive
-                          && _state == RouteState.Cam7_Vent
-                          && ventButtonController != null
-                          && ventButtonController.IsVentClosed;
+                        && _state == RouteState.Cam7_Vent
+                        && IsVentClosed();
 
         if (!shouldWait)
         {
@@ -221,15 +224,10 @@ public class OctopusController : MonoBehaviour
         yield return new WaitForSeconds(ventCloseRepelDelay);
         _ventRepelRoutine = null;
 
-        if (_isActive
-            && _state == RouteState.Cam7_Vent
-            && ventButtonController != null
-            && ventButtonController.IsVentClosed)
-        {
+        if (_isActive && _state == RouteState.Cam7_Vent && IsVentClosed())
             RepelAttack();
-        }
     }
-
+    
     private void StopVentRepelTimer()
     {
         if (_ventRepelRoutine == null)

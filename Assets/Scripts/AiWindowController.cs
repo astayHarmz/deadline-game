@@ -1,7 +1,10 @@
 using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+using Random = UnityEngine.Random;
 
 public sealed class AiWindowController : MonoBehaviour
 {
@@ -55,6 +58,7 @@ public sealed class AiWindowController : MonoBehaviour
     public float Progress { get; private set; }
     public float Speed { get; private set; } = 1f;
     public bool IsWaitingForChoice { get; private set; }
+    public event Action OnProgressCompleted;
 
     private readonly List<GameObject> _choiceButtons = new List<GameObject>();
     private TMP_Text _currentLine;
@@ -69,9 +73,6 @@ public sealed class AiWindowController : MonoBehaviour
         if (_finished || IsWaitingForChoice)
             return;
 
-        if (computerController != null && !computerController.IsComputerOpen)
-            return;
-
         float delta = Time.deltaTime;
         Progress = Mathf.Min(1f, Progress + (percentPerSecond / 100f) * Speed * delta);
         if (progressFill != null)
@@ -81,6 +82,7 @@ public sealed class AiWindowController : MonoBehaviour
         {
             _finished = true;
             FinishCurrentLine();
+            OnProgressCompleted?.Invoke();
             return;
         }
 
